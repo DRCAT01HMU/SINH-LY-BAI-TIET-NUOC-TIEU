@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infographic Tĩnh: Sinh Lý Bài Tiết Nước Tiểu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 350px;
+        }
+        .kpi-card {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            border-left: 5px solid;
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+        .kpi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -2px rgb(0 0 0 / 0.1);
+        }
+        .section-title {
+            font-weight: 900;
+            font-size: 2.25rem;
+            line-height: 2.5rem;
+            color: #00449E;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: #4A5568;
+            max-width: 48rem;
+            margin-left: auto;
+            margin-right: auto;
+            margin-bottom: 3rem;
+        }
+        .nephron-diagram-container {
+            position: relative;
+            padding: 2rem 1rem;
+            background: linear-gradient(to bottom, #ffffff, #e0f2fe);
+            border-radius: 1rem;
+            border: 1px solid #E2E8F0;
+        }
+        .nephron-segment {
+            border: 2px solid #8AC2EC;
+            padding: 0.75rem 1.25rem;
+            margin: 0.5rem auto;
+            position: relative;
+            background-color: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            width: 90%;
+            max-width: 500px;
+        }
+        .nephron-segment h4 {
+            color: #00449E;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+        .diuretic-marker {
+            position: absolute;
+            right: -10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: #f59e0b;
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+        details {
+            background-color: #f8fafc;
+            border-radius: 0.5rem;
+            border: 1px solid #e2e8f0;
+            margin-top: 1.5rem;
+        }
+        summary {
+            font-weight: 600;
+            color: #005CB9;
+            padding: 1rem;
+            cursor: pointer;
+            outline: none;
+            list-style-type: '✨ ';
+        }
+        details[open] summary {
+            color: #00449E;
+        }
+        .details-content {
+            padding: 0 1rem 1rem 1.5rem;
+            color: #334155;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8">
+
+        <header class="text-center mb-12" data-aos="fade-down">
+            <h1 class="text-4xl md:text-6xl font-black text-[#00449E] mb-4 tracking-tight">HÀNH TRÌNH KỲ DIỆU CỦA NƯỚC TIỂU</h1>
+            <p class="text-lg text-gray-600 max-w-3xl mx-auto">Khám phá quá trình sinh lý phức tạp bên trong thận, nhà máy lọc máu tinh vi của cơ thể, qua các số liệu và biểu đồ trực quan.</p>
+        </header>
+
+        <section id="kpis" class="mb-16">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div class="kpi-card" style="border-color: #005CB9;" data-aos="fade-up" data-aos-delay="100">
+                    <h3 class="text-5xl font-extrabold text-[#005CB9]">~1.2 L/phút</h3>
+                    <p class="text-gray-600 mt-2 font-semibold">Lưu lượng máu qua thận</p>
+                    <p class="text-sm text-gray-500">(chiếm 20% cung lượng tim)</p>
+                </div>
+                <div class="kpi-card" style="border-color: #0075D4;" data-aos="fade-up" data-aos-delay="200">
+                    <h3 class="text-5xl font-extrabold text-[#0075D4]">180 L/ngày</h3>
+                    <p class="text-gray-600 mt-2 font-semibold">Lượng dịch được lọc</p>
+                     <p class="text-sm text-gray-500">(Nước tiểu đầu)</p>
+                </div>
+                <div class="kpi-card" style="border-color: #4195E0;" data-aos="fade-up" data-aos-delay="300">
+                    <h3 class="text-5xl font-extrabold text-[#4195E0]">~1.5 L/ngày</h3>
+                    <p class="text-gray-600 mt-2 font-semibold">Lượng nước tiểu bài xuất</p>
+                    <p class="text-sm text-gray-500">(>99% dịch lọc được tái hấp thu)</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="filtration" class="mb-16 bg-white p-6 md:p-8 rounded-xl shadow-lg" data-aos="zoom-in-up">
+            <h2 class="section-title">1. Nhà Máy Lọc: Cầu Thận</h2>
+            <p class="section-subtitle">Tại đây, huyết tương được lọc qua một màng lọc 3 lớp tinh vi. Áp suất lọc hiệu dụng (P<sub>L</sub>) khoảng 10 mmHg là động lực chính đẩy dịch qua màng.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <h3 class="text-xl font-semibold text-center mb-4 text-[#005CB9]">Các Lực Tác Động Lên Quá Trình Lọc</h3>
+                    <div class="chart-container">
+                        <canvas id="filtrationForcesChart"></canvas>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <h3 class="text-xl font-semibold text-center mb-4 text-[#005CB9]">Màng Lọc Cầu Thận</h3>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-blue-50 rounded-lg border border-[#8AC2EC]"><p class="font-bold text-[#0075D4]">Lớp 1: Nội mô mao mạch (lỗ 160 Å)</p></div>
+                        <div class="p-4 bg-blue-50 rounded-lg border border-[#8AC2EC]"><p class="font-bold text-[#0075D4]">Lớp 2: Màng đáy (tích điện âm)</p></div>
+                        <div class="p-4 bg-blue-50 rounded-lg border border-[#8AC2EC]"><p class="font-bold text-[#0075D4]">Lớp 3: Podocytes (khe lọc 70 Å)</p></div>
+                    </div>
+                </div>
+            </div>
+            <details>
+                <summary>Giải thích chuyên sâu về Lọc ở cầu thận</summary>
+                <div class="details-content">
+                    <p>Quá trình lọc ở cầu thận là bước đầu tiên và cơ bản nhất trong việc tạo ra nước tiểu. Đây là một quá trình lọc vật lý thụ động, không đòi hỏi năng lượng, được thúc đẩy bởi sự chênh lệch áp suất qua màng lọc.</p>
+                    <p><strong>1. Cấu Trúc Màng Lọc:</strong> Màng lọc là một hàng rào 3 lớp cực kỳ tinh vi:</p>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>Nội mô mao mạch:</strong> Có các lỗ thủng (fenestrae) lớn, cho phép hầu hết các thành phần của huyết tương đi qua, trừ các tế bào máu.</li>
+                        <li><strong>Màng đáy:</strong> Đây là lớp quan trọng nhất, hoạt động như một cái rây phân tử. Nó tích điện âm mạnh do chứa các proteoglycan. Đặc tính này giúp đẩy lùi các protein lớn mang điện âm như albumin, ngăn chúng lọt vào dịch lọc. Đây là hàng rào chính quyết định tính chọn lọc của màng lọc.</li>
+                        <li><strong>Tế bào biểu mô có chân (Podocytes):</strong> Các chân của chúng đan vào nhau tạo thành các khe lọc hẹp, là hàng rào vật lý cuối cùng.</li>
+                    </ul>
+                    <p class="mt-4"><strong>2. Ý Nghĩa Lâm Sàng:</strong></p>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>Protein niệu:</strong> Sự xuất hiện của protein (đặc biệt là albumin) trong nước tiểu là một dấu hiệu sớm và quan trọng của tổn thương màng lọc cầu thận, thường thấy trong các bệnh như viêm cầu thận, bệnh thận do đái tháo đường.</li>
+                        <li><strong>Thay đổi GFR:</strong> Bất kỳ sự thay đổi nào trong các lực Starling đều ảnh hưởng đến GFR. Ví dụ, mất nước nặng làm giảm áp suất thủy tĩnh và tăng áp suất keo, dẫn đến giảm GFR. Tắc nghẽn đường niệu làm tăng áp suất trong bao Bowman, cũng làm giảm GFR.</li>
+                    </ul>
+                </div>
+            </details>
+        </section>
+
+        <section id="tubular_journey" class="mb-16 bg-white p-6 md:p-8 rounded-xl shadow-lg" data-aos="zoom-in-up">
+            <h2 class="section-title">2. Hành Trình Trong Ống Thận & Vị Trí Tác Dụng Của Thuốc Lợi Niệu</h2>
+            <p class="section-subtitle">Hơn 99% dịch lọc được tái hấp thu và một số chất được bài tiết thêm. Các thuốc lợi niệu tác động tại các vị trí chuyên biệt trên hành trình này.</p>
+            <div class="nephron-diagram-container">
+                <div class="nephron-segment">
+                    <h4>Ống Lượn Gần</h4>
+                    <p class="text-sm font-medium">Tái hấp thu hàng loạt: ~70% Na<sup>+</sup>, Cl<sup>-</sup>, K<sup>+</sup>, H<sub>2</sub>O. 100% Glucose, Acid Amin. Tái hấp thu HCO<sub>3</sub><sup>-</sup>. Bài tiết H<sup>+</sup>.</p>
+                    <div class="diuretic-marker" style="background-color: #16a34a;">Acetazolamid</div>
+                </div>
+                <div class="nephron-segment">
+                    <h4>Nhánh xuống Quai Henle</h4>
+                    <p class="text-sm font-medium">Thấm mạnh với H<sub>2</sub>O. Không thấm chất tan.</p>
+                    <div class="diuretic-marker" style="background-color: #0ea5e9;">Mannitol</div>
+                </div>
+                <div class="nephron-segment">
+                    <h4>Nhánh lên dày Quai Henle</h4>
+                    <p class="text-sm font-medium">Vận chuyển tích cực Na<sup>+</sup>, K<sup>+</sup>, Cl<sup>-</sup>. Không thấm H<sub>2</sub>O.</p>
+                    <div class="diuretic-marker" style="background-color: #ef4444;">Furosemid (Lợi niệu quai)</div>
+                </div>
+                <div class="nephron-segment">
+                    <h4>Ống Lượn Xa</h4>
+                    <p class="text-sm font-medium">Tái hấp thu Na<sup>+</sup>, Cl<sup>-</sup>. Chịu ảnh hưởng của Aldosteron.</p>
+                    <div class="diuretic-marker" style="background-color: #8b5cf6;">Thiazide</div>
+                </div>
+                <div class="nephron-segment">
+                    <h4>Ống Góp</h4>
+                    <p class="text-sm font-medium">Tinh chỉnh cuối cùng: Tái hấp thu H<sub>2</sub>O (ADH), Na<sup>+</sup> (Aldosteron). Bài tiết K<sup>+</sup>, H<sup>+</sup>.</p>
+                    <div class="diuretic-marker" style="background-color: #f59e0b;">Spironolacton (Kháng Aldosteron)</div>
+                </div>
+            </div>
+            <details>
+                <summary>Giải thích chuyên sâu về Tái hấp thu và Bài tiết ở ống thận</summary>
+                <div class="details-content">
+                     <p>Sau khi được lọc, 180 lít dịch mỗi ngày sẽ đi vào hệ thống ống thận. Tại đây, hơn 99% lượng dịch này sẽ được tái hấp thu, đồng thời một số chất thải sẽ được bài tiết thêm.</p>
+                    <p><strong>1. Ống Lượn Gần:</strong> Đây là "con ngựa thồ" của thận.</p>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>Tái hấp thu hàng loạt:</strong> Khoảng 65-70% Na<sup>+</sup>, Cl<sup>-</sup>, K<sup>+</sup> và nước được tái hấp thu. 100% glucose và acid amin được tái hấp thu hoàn toàn.</li>
+                        <li><strong>Bài tiết:</strong> Các chất thải hữu cơ như creatinin, các acid và base ngoại sinh (ví dụ: penicillin) được bài tiết tích cực.</li>
+                    </ul>
+                    <p class="mt-4"><strong>2. Quai Henle:</strong> Chuyên biệt cho việc tạo gradient thẩm thấu.</p>
+                     <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>Nhánh xuống:</strong> Thấm mạnh với nước, làm dịch trong ống cô đặc dần.</li>
+                        <li><strong>Nhánh lên (đoạn dày):</strong> Không thấm nước nhưng vận chuyển tích cực Na<sup>+</sup>, K<sup>+</sup>, 2Cl<sup>-</sup> ra ngoài, làm dịch trong ống trở nên nhược trương.</li>
+                    </ul>
+                     <p class="mt-4"><strong>3. Ống Lượn Xa và Ống Góp:</strong> Nơi "tinh chỉnh" cuối cùng, chịu sự điều hòa của hormon (ADH, Aldosteron).</p>
+                </div>
+            </details>
+        </section>
+        
+        <section id="countercurrent" class="mb-16 bg-white p-6 md:p-8 rounded-xl shadow-lg" data-aos="zoom-in-up">
+            <h2 class="section-title">3. Cơ Chế Ngược Dòng</h2>
+            <p class="section-subtitle">Quai Henle và mạch thẳng (vasa recta) phối hợp tạo ra và duy trì một môi trường tủy thận cực kỳ ưu trương (lên đến 1200 mOsm/L), là điều kiện tiên quyết để cô đặc nước tiểu.</p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center items-stretch text-center">
+                <div class="flex-1 p-4 bg-blue-50 rounded-lg border-2 border-dashed border-blue-300">
+                    <h4 class="font-bold text-lg text-blue-800">Quai Henle: Bộ máy nhân nồng độ</h4>
+                    <p class="mt-2">1. <strong>Nhánh lên</strong> bơm NaCl ra ngoài nhưng không cho nước đi theo, làm dịch kẽ ưu trương.</p>
+                    <p class="mt-2">2. <strong>Nhánh xuống</strong> thấm nước, nước di chuyển ra dịch kẽ ưu trương, làm dịch trong ống cô đặc dần.</p>
+                </div>
+                <div class="flex items-center text-4xl font-bold text-blue-500">⇄</div>
+                <div class="flex-1 p-4 bg-red-50 rounded-lg border-2 border-dashed border-red-300">
+                     <h4 class="font-bold text-lg text-red-800">Vasa Recta: Bộ máy trao đổi</h4>
+                     <p class="mt-2">Dòng máu chảy chậm và ngược chiều, giúp mang đi lượng nước và NaCl được tái hấp thu mà <strong>không làm "rửa trôi"</strong> gradient nồng độ của tủy thận.</p>
+                </div>
+            </div>
+            <details>
+                <summary>Giải thích chuyên sâu về Cơ chế ngược dòng</summary>
+                <div class="details-content">
+                    <p>Cơ chế ngược dòng cho phép thận tạo ra nước tiểu có nồng độ thay đổi từ rất loãng (50 mOsm/L) đến rất cô đặc (1200 mOsm/L). Nó bao gồm <strong>hệ thống nhân nồng độ</strong> (quai Henle) và <strong>hệ thống trao đổi</strong> (vasa recta).</p>
+                    <p><strong>1. Hệ Thống Nhân Nồng Độ (Countercurrent Multiplier):</strong></p>
+                     <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>Mục tiêu:</strong> Tạo ra một gradient nồng độ thẩm thấu cực kỳ cao trong dịch kẽ tủy thận.</li>
+                        <li><strong>Cơ chế:</strong> Nhánh lên dày của quai Henle tích cực bơm NaCl ra ngoài. Nước không đi theo. Dịch kẽ trở nên ưu trương. Nước từ nhánh xuống (thấm nước) sẽ di chuyển ra dịch kẽ này. Dòng dịch chảy liên tục sẽ "nhân" hiệu ứng này lên nhiều lần, tạo ra gradient khổng lồ.</li>
+                    </ul>
+                     <p class="mt-4"><strong>2. Hệ Thống Trao Đổi (Countercurrent Exchanger):</strong></p>
+                     <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>Vai trò của Vasa Recta:</strong> Cung cấp máu cho tủy thận mà không làm "rửa trôi" mất gradient nồng độ.</li>
+                        <li><strong>Cơ chế:</strong> Khi máu chảy xuống, nó nhận chất tan và mất nước. Khi đi lên, nó mất chất tan và nhận nước. Quá trình này bảo toàn sự ưu trương của tủy thận.</li>
+                    </ul>
+                </div>
+            </details>
+        </section>
+
+        <section id="regulation" class="mb-16 bg-white p-6 md:p-8 rounded-xl shadow-lg" data-aos="zoom-in-up">
+            <h2 class="section-title">4. Điều Hòa Bằng Hormon</h2>
+            <p class="section-subtitle">Cơ thể tinh chỉnh lượng nước và muối được giữ lại hay thải ra thông qua các hormon, đáp ứng với nhu cầu thực tế.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-blue-50 p-6 rounded-lg border border-[#8AC2EC]">
+                    <h3 class="text-xl font-semibold text-[#005CB9] mb-3">ADH (Hormon chống lợi niệu)</h3>
+                    <p class="mb-4 text-gray-700">Khi cơ thể thiếu nước, ADH được tiết ra, làm ống góp tăng tính thấm với nước, giúp tái hấp thu nước và cô đặc nước tiểu.</p>
+                </div>
+                <div class="bg-green-50 p-6 rounded-lg border border-green-300">
+                    <h3 class="text-xl font-semibold text-green-700 mb-3">Aldosteron</h3>
+                    <p class="mb-4 text-gray-700">Khi thể tích máu giảm, Aldosteron được tiết ra, làm tăng tái hấp thu Na<sup>+</sup> (kéo theo nước) và tăng bài tiết K<sup>+</sup> ở ống lượn xa.</p>
+                </div>
+            </div>
+             <details>
+                <summary>Giải thích chuyên sâu về vai trò của ADH và Aldosteron</summary>
+                <div class="details-content">
+                    <p><strong>1. ADH (Antidiuretic Hormone) - Người Giữ Nước:</strong></p>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>Kích thích tiết:</strong> Tăng áp suất thẩm thấu máu (khi mất nước).</li>
+                        <li><strong>Cơ chế:</strong> Gắn các kênh nước đặc biệt (Aquaporin-2) lên màng tế bào ống góp, làm tăng mạnh tính thấm với nước.</li>
+                        <li><strong>Kết quả:</strong> Tái hấp thu nước, làm nước tiểu cô đặc. Nhiều ADH = Giữ nước.</li>
+                    </ul>
+                    <p class="mt-4"><strong>2. Aldosteron - Người Giữ Muối (và Thải Kali):</strong></p>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>Kích thích tiết:</strong> Angiotensin II (khi huyết áp giảm) và tăng K<sup>+</sup> máu.</li>
+                        <li><strong>Cơ chế:</strong> Tăng tổng hợp các kênh và bơm ion (Na<sup>+</sup>, K<sup>+</sup>) ở ống lượn xa và ống góp.</li>
+                        <li><strong>Kết quả:</strong> Tăng tái hấp thu Na<sup>+</sup> (và nước), tăng bài tiết K<sup>+</sup>. Nhiều Aldosteron = Giữ muối, tăng huyết áp, giảm Kali máu.</li>
+                    </ul>
+                </div>
+            </details>
+        </section>
+        
+        <section id="assessment" class="mb-16 bg-white p-6 md:p-8 rounded-xl shadow-lg" data-aos="zoom-in-up">
+             <h2 class="section-title">5. Đánh Giá Chức Năng Thận</h2>
+             <p class="section-subtitle">Độ thanh thải (Clearance) cho biết khả năng của thận lọc sạch một chất ra khỏi huyết tương. So sánh độ thanh thải của một chất với GFR (đo bằng Inulin) cho biết chất đó được tái hấp thu hay bài tiết.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="chart-container">
+                    <canvas id="clearanceChart"></canvas>
+                </div>
+                 <div class="chart-container">
+                    <canvas id="urineCompositionChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="quiz" class="mb-16 bg-white p-6 md:p-8 rounded-xl shadow-lg text-center" data-aos="zoom-in-up">
+            <h2 class="section-title">6. Thử Thách Kiến Thức</h2>
+            <p class="section-subtitle">Bạn đã sẵn sàng kiểm tra lại những gì đã học? Hãy xem qua một vài câu hỏi trắc nghiệm nhanh!</p>
+            <details>
+                <summary>Xem câu hỏi và đáp án</summary>
+                <div class="details-content text-left space-y-6">
+                    <div>
+                        <p><strong>Câu 1:</strong> Một bệnh nhân bị mất nước nặng sau khi đi ngoài sa mạc. Nước tiểu của người này có khả năng cao sẽ có đặc điểm nào sau đây do đáp ứng của hormon?</p>
+                        <p class="text-sm text-gray-500">A. Nồng độ ADH thấp, nồng độ Aldosteron cao, nước tiểu loãng.</p>
+                        <p class="text-sm text-gray-500">B. Nồng độ ADH cao, nồng độ Aldosteron cao, nước tiểu cô đặc.</p>
+                        <p class="text-sm text-gray-500">C. Nồng độ ADH cao, nồng độ Aldosteron thấp, nước tiểu cô đặc.</p>
+                        <p class="text-sm text-gray-500">D. Nồng độ ADH thấp, nồng độ Aldosteron thấp, nước tiểu loãng.</p>
+                        <p class="mt-2 p-2 bg-green-100 rounded"><strong>Đáp án: B.</strong> Mất nước làm tăng áp suất thẩm thấu máu (kích thích tiết ADH) và giảm thể tích tuần hoàn (kích thích hệ RAA, tăng tiết Aldosteron). Cả hai hormon cùng tác động để giữ lại tối đa muối và nước, tạo ra nước tiểu ít và cô đặc.</p>
+                    </div>
+                    <div>
+                        <p><strong>Câu 2:</strong> Thuốc lợi tiểu Furosemid (Lasix) gây lợi tiểu mạnh bằng cách ức chế kênh vận chuyển nào và tại đâu?</p>
+                        <p class="text-sm text-gray-500">A. Kênh Na<sup>+</sup>-Cl<sup>-</sup> ở ống lượn xa.</p>
+                        <p class="text-sm text-gray-500">B. Kênh Na<sup>+</sup>-K<sup>+</sup>-2Cl<sup>-</sup> ở nhánh lên dày của quai Henle.</p>
+                        <p class="text-sm text-gray-500">C. Kênh Na<sup>+</sup> (ENaC) ở ống góp.</p>
+                        <p class="text-sm text-gray-500">D. Enzyme Carbonic Anhydrase ở ống lượn gần.</p>
+                        <p class="mt-2 p-2 bg-green-100 rounded"><strong>Đáp án: B.</strong> Furosemid thuộc nhóm lợi tiểu quai, tác động vào vị trí tái hấp thu khoảng 25% lượng NaCl được lọc là nhánh lên dày của quai Henle, bằng cách ức chế kênh đồng vận chuyển Na<sup>+</sup>-K<sup>+</sup>-2Cl<sup>-</sup>.</p>
+                    </div>
+                    <div>
+                        <p><strong>Câu 3:</strong> Độ thanh thải của chất X là 150 ml/phút, trong khi GFR (đo bằng inulin) là 125 ml/phút. Điều này cho thấy chất X được xử lý ở thận như thế nào?</p>
+                        <p class="text-sm text-gray-500">A. Chỉ được lọc ở cầu thận.</p>
+                        <p class="text-sm text-gray-500">B. Được lọc và tái hấp thu một phần.</p>
+                        <p class="text-sm text-gray-500">C. Được lọc và bài tiết thêm ở ống thận.</p>
+                        <p class="text-sm text-gray-500">D. Không được lọc ở cầu thận.</p>
+                        <p class="mt-2 p-2 bg-green-100 rounded"><strong>Đáp án: C.</strong> Khi độ thanh thải của một chất (150 ml/phút) lớn hơn GFR (125 ml/phút), điều đó có nghĩa là lượng chất đó được đào thải qua nước tiểu nhiều hơn lượng được lọc ban đầu. Điều này chỉ có thể xảy ra khi ống thận đã bài tiết thêm chất đó vào dịch lọc.</p>
+                    </div>
+                </div>
+            </details>
+        </section>
+
+        <footer class="text-center mt-12 text-gray-500 text-sm" data-aos="fade-up">
+            <p class="font-bold text-gray-600">Dữ liệu được biên soạn bởi TEAMDRCAT dựa trên kiến thức chuẩn Y Hà Nội.</p>
+        </footer>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true,
+        });
+
+        const mandatoryTooltip = {
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        title: function(tooltipItems) {
+                            const item = tooltipItems[0];
+                            let label = item.chart.data.labels[item.dataIndex];
+                            return Array.isArray(label) ? label.join(' ') : label;
+                        }
+                    }
+                }
+            }
+        };
+
+        const colors = {
+            blue: '#0075D4',
+            lightBlue: '#8AC2EC',
+            darkBlue: '#00449E',
+            green: '#22c55e',
+            red: '#ef4444',
+            yellow: '#facc15'
+        };
+
+        new Chart(document.getElementById('filtrationForcesChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Áp suất thủy tĩnh mao mạch (PH)', 'Áp suất keo huyết tương (PK)', 'Áp suất thủy tĩnh bao Bowman (PB)'],
+                datasets: [{
+                    label: 'Áp suất (mmHg)',
+                    data: [60, 32, 18],
+                    backgroundColor: [colors.green, colors.red, colors.red],
+                    borderRadius: 5
+                }]
+            },
+            options: {
+                ...mandatoryTooltip,
+                responsive: true, maintainAspectRatio: false, indexAxis: 'y',
+                scales: { x: { beginAtZero: true, title: { display: true, text: 'mmHg' } } },
+                plugins: { ...mandatoryTooltip.plugins, legend: { display: false }, title: { display: true, text: 'P(Lọc) = 60 - (32 + 18) = 10 mmHg', font: {size: 14} } }
+            }
+        });
+
+        new Chart(document.getElementById('clearanceChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Glucose', 'Urê', 'Inulin (GFR)', 'Creatinin', 'PAH'],
+                datasets: [{
+                    label: 'Độ thanh thải (ml/phút)',
+                    data: [0, 75, 125, 140, 650],
+                    backgroundColor: [colors.lightBlue, colors.lightBlue, colors.blue, colors.darkBlue, colors.darkBlue],
+                    borderRadius: 5
+                }]
+            },
+            options: {
+                ...mandatoryTooltip,
+                responsive: true, maintainAspectRatio: false,
+                scales: { y: { beginAtZero: true, title: { display: true, text: 'ml/phút' } } },
+                plugins: { ...mandatoryTooltip.plugins, legend: { display: false }, title: { display: true, text: 'So Sánh Độ Thanh Thải Các Chất', font: {size: 16} } }
+            }
+        });
+
+        new Chart(document.getElementById('urineCompositionChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Nước', 'Urê', 'Ion (Na+, K+, Cl-...)', 'Creatinin & khác'],
+                datasets: [{
+                    label: 'Thành phần',
+                    data: [95, 2.5, 1.5, 1],
+                    backgroundColor: [colors.lightBlue, colors.yellow, colors.blue, colors.darkBlue],
+                    borderColor: '#f0f4f8',
+                    borderWidth: 4
+                }]
+            },
+            options: {
+                ...mandatoryTooltip,
+                responsive: true, maintainAspectRatio: false,
+                plugins: {
+                    ...mandatoryTooltip.plugins,
+                    legend: { position: 'bottom' },
+                    title: { display: true, text: 'Thành Phần Nước Tiểu Cuối Cùng (%)', font: {size: 16} }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
